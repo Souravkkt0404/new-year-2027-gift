@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#170f22">
+  <meta name="description" content="A little New Year surprise, made with love for my favorite person.">
+  <title>A little something for you ✦</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@900&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+
+    :root {
+      color-scheme: dark;
+      --ink: #fff8f1;
+      --muted: #c7b9ca;
+      --pink: #ff9cbc;
+      --rose: #ff6d9b;
+      --gold: #f6d89c;
+      --night: #170f22;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse at 12% 20%, rgb(127 61 108 / 20%), transparent 32rem),
+        radial-gradient(ellipse at 88% 75%, rgb(104 54 116 / 20%), transparent 34rem),
+        var(--night);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button { font: inherit; }
+
+    .page {
+      position: relative;
+      display: flex;
+      min-height: 100svh;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 24px;
+      isolation: isolate;
+    }
+
+    .page::before,
+    .page::after {
+      position: fixed;
+      z-index: -1;
+      width: 320px;
+      height: 320px;
+      border: 1px solid rgb(255 255 255 / 6%);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .page::before { top: -190px; left: -140px; }
+    .page::after { right: -180px; bottom: -210px; width: 470px; height: 470px; }
+
+    .sparkle-field { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+
+    .sparkle {
+      position: absolute;
+      color: var(--gold);
+      animation: twinkle 3s ease-in-out infinite alternate;
+    }
+
+    .sparkle:nth-child(1) { top: 13%; left: 12%; font-size: 15px; }
+    .sparkle:nth-child(2) { top: 22%; right: 14%; font-size: 11px; animation-delay: 1s; }
+    .sparkle:nth-child(3) { top: 71%; left: 8%; font-size: 12px; animation-delay: .5s; }
+    .sparkle:nth-child(4) { right: 9%; bottom: 18%; font-size: 17px; animation-delay: 1.4s; }
+    .sparkle:nth-child(5) { top: 48%; left: 4%; color: var(--pink); font-size: 9px; animation-delay: .8s; }
+    .sparkle:nth-child(6) { top: 61%; right: 5%; color: var(--pink); font-size: 10px; animation-delay: 1.8s; }
+
+    .gift {
+      width: min(100%, 900px);
+      padding: clamp(30px, 7vw, 76px);
+      overflow: hidden;
+      border: 1px solid rgb(255 255 255 / 13%);
+      border-radius: 32px;
+      background:
+        radial-gradient(ellipse at 50% -20%, rgb(255 151 188 / 14%), transparent 55%),
+        linear-gradient(145deg, rgb(42 28 50 / 95%), rgb(27 19 35 / 96%));
+      box-shadow: 0 30px 100px rgb(0 0 0 / 33%), inset 0 1px 0 rgb(255 255 255 / 8%);
+      text-align: center;
+      animation: arrive .9s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 28px;
+      color: var(--pink);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after { width: 22px; height: 1px; background: currentColor; content: ""; opacity: .65; }
+
+    h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(37px, 7vw, 67px);
+      font-weight: 500;
+      letter-spacing: -.045em;
+      line-height: 1.12;
+    }
+
+    .name-scene {
+      position: relative;
+      display: inline-grid;
+      min-width: 3.15em;
+      place-items: center;
+      margin-top: .12em;
+      isolation: isolate;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+
+    .name-scene:focus-visible { outline: 2px solid var(--gold); outline-offset: 8px; border-radius: 8px; }
+
+    .name-scene .name {
+      grid-area: 1 / 1;
+      color: var(--pink);
+      font-family: "Montserrat", var(--sans);
+      font-size: clamp(58px, 13vw, 112px);
+      font-style: normal;
+      font-weight: 900;
+      letter-spacing: -.075em;
+      line-height: 1;
+      text-shadow: 0 0 32px rgb(255 156 188 / 20%);
+      transition: opacity .25s ease, transform .35s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .name-hover { opacity: 0; transform: translateY(12px) scale(.9); }
+    .name-scene:hover .name-default,
+    .name-scene:focus-visible .name-default { opacity: 0; transform: translateY(-12px) scale(.9); }
+    .name-scene:hover .name-hover,
+    .name-scene:focus-visible .name-hover { opacity: 1; transform: translateY(0) scale(1); }
+
+    .ghost {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      left: 50%;
+      width: clamp(38px, 6vw, 58px);
+      height: clamp(52px, 8vw, 78px);
+      border-radius: 100% 100% 12% 12%;
+      background-color: #fff0f5;
+      background-image:
+        radial-gradient(ellipse at 35% 40%, #291827 0 5%, transparent 6%),
+        radial-gradient(ellipse at 65% 40%, #291827 0 5%, transparent 6%),
+        radial-gradient(ellipse at 50% 61%, var(--rose) 0 6%, transparent 7%),
+        linear-gradient(145deg, #fff8fb, var(--pink));
+      box-shadow: 0 0 28px rgb(255 156 188 / 32%);
+      opacity: .94;
+      pointer-events: none;
+      animation: ghostMove 4s ease-in-out infinite alternate;
+    }
+
+    .ghost span {
+      position: absolute;
+      bottom: -8px;
+      width: 20%;
+      background: linear-gradient(145deg, #fff8fb, var(--pink));
+    }
+
+    .ghost span:nth-child(1) { left: 0; height: 10px; border-radius: 0 0 50% 50%; }
+    .ghost span:nth-child(2), .ghost span:nth-child(4) { bottom: -4px; height: 7px; border-radius: 50% 50% 0 0; background: #fff0f5; }
+    .ghost span:nth-child(3) { left: 40%; height: 9px; border-radius: 0 0 60% 60%; }
+    .ghost span:nth-child(4) { left: 60%; }
+    .ghost span:nth-child(5) { left: 80%; height: 7px; border-radius: 0 0 70% 70%; }
+
+    .intro {
+      max-width: 455px;
+      margin: 18px auto 0;
+      color: var(--muted);
+      font-size: clamp(14px, 2vw, 16px);
+      line-height: 1.8;
+    }
+
+    .year-wrap { position: relative; width: fit-content; margin: 23px auto 3px; }
+
+    .year {
+      margin: 0;
+      background: linear-gradient(180deg, #fff6e5 10%, #f6d89c 52%, #deaa86 100%);
+      background-clip: text;
+      color: transparent;
+      font-family: var(--serif);
+      font-size: clamp(92px, 20vw, 178px);
+      font-weight: 600;
+      letter-spacing: -.075em;
+      line-height: 1;
+      filter: drop-shadow(0 8px 28px rgb(241 196 139 / 13%));
+    }
+
+    .year-heart {
+      position: absolute;
+      top: 9%;
+      right: -35px;
+      color: var(--pink);
+      font-size: clamp(20px, 4vw, 30px);
+      transform: rotate(13deg);
+    }
+
+    .countdown-label {
+      margin: 7px 0 0;
+      color: #d4c8d6;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: clamp(9px, 3vw, 24px);
+      margin: 22px 0 31px;
+    }
+
+    .time-unit { min-width: 57px; }
+    .time-number { display: block; color: var(--ink); font-size: 23px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .time-caption { display: block; margin-top: 3px; color: #a99aac; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+    .time-divider { margin-top: 3px; color: #866e88; font-size: 18px; }
+
+    .open-letter {
+      display: inline-flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 24px;
+      border: 1px solid rgb(255 189 207 / 38%);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff9cbc, #ff779f);
+      box-shadow: 0 8px 28px rgb(255 109 155 / 20%);
+      color: #321928;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .open-letter:hover { box-shadow: 0 10px 34px rgb(255 109 155 / 34%); transform: translateY(-2px); }
+    .open-letter:focus-visible, .close-letter:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .button-heart { font-size: 16px; }
+
+    .answer-area { margin-top: 23px; }
+    .answer-question { margin: 0; color: var(--ink); font-family: "Noto Sans Bengali", "Nirmala UI", "Vrinda", sans-serif; font-size: clamp(18px, 3vw, 23px); font-weight: 600; }
+    .answer-hint { min-height: 22px; margin: 7px 0 14px; color: var(--muted); font-family: "Noto Sans Bengali", "Nirmala UI", "Vrinda", sans-serif; font-size: 12px; }
+    .answer-buttons { display: flex; min-height: 52px; align-items: center; justify-content: center; gap: 12px; }
+    .choice-button { min-height: 48px; padding: 0 21px; border-radius: 999px; cursor: pointer; font-family: "Noto Sans Bengali", "Nirmala UI", "Vrinda", sans-serif; font-size: 14px; font-weight: 700; }
+    .yes-button { border: 1px solid rgb(255 189 207 / 38%); background: linear-gradient(135deg, #ff9cbc, #ff779f); box-shadow: 0 8px 28px rgb(255 109 155 / 20%); color: #321928; }
+    .no-button { border: 1px solid rgb(255 255 255 / 17%); background: rgb(255 255 255 / 6%); color: var(--ink); }
+    .choice-button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    .no-button.is-dancing { animation: nope-dance .16s ease-in-out 5; }
+
+    .signoff { margin: 24px 0 0; color: #a99aac; font-family: var(--serif); font-size: 14px; font-style: italic; }
+    .signoff span { color: var(--pink); }
+
+    .letter-backdrop {
+      position: fixed;
+      z-index: 3;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgb(13 8 18 / 77%);
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .25s ease, visibility .25s ease;
+    }
+
+    .letter-backdrop.is-open { opacity: 1; visibility: visible; }
+
+    .letter {
+      position: relative;
+      width: min(100%, 480px);
+      padding: clamp(30px, 7vw, 48px);
+      border: 1px solid rgb(255 255 255 / 14%);
+      border-radius: 24px;
+      background:
+        radial-gradient(ellipse at 100% 0%, rgb(255 151 188 / 13%), transparent 45%),
+        #261b2c;
+      box-shadow: 0 25px 90px rgb(0 0 0 / 50%);
+      transform: translateY(12px) scale(.98);
+      transition: transform .25s ease;
+    }
+
+    .is-open .letter { transform: translateY(0) scale(1); }
+
+    .letter-kicker { margin: 0 0 13px; color: var(--pink); font-family: "Noto Sans Bengali", "Nirmala UI", "Vrinda", sans-serif; font-size: 12px; font-weight: 700; }
+    .letter h2 { margin: 0 0 18px; font-family: "Noto Sans Bengali", "Nirmala UI", "Vrinda", sans-serif; font-size: clamp(24px, 6vw, 34px); font-weight: 600; line-height: 1.5; }
+    .letter p:not(.letter-kicker) { color: #d6cbd8; font-family: "Noto Sans Bengali", "Nirmala UI", "Vrinda", sans-serif; font-size: 14px; line-height: 1.9; }
+    .letter .love { margin: 20px 0 0; color: var(--pink); font-family: "Noto Sans Bengali", "Nirmala UI", "Vrinda", sans-serif; font-size: 18px; font-weight: 600; }
+    .bengali-quote { margin: 21px 0 16px; padding: 15px 17px; border-left: 2px solid var(--pink); border-radius: 0 12px 12px 0; background: rgb(255 255 255 / 5%); color: #fff0f5 !important; }
+
+    .close-letter {
+      position: absolute;
+      top: 13px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgb(255 255 255 / 13%);
+      border-radius: 50%;
+      background: rgb(255 255 255 / 5%);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .confetti {
+      position: fixed;
+      z-index: 4;
+      top: -12px;
+      width: 9px;
+      height: 13px;
+      border-radius: 2px;
+      pointer-events: none;
+      animation: confetti-fall var(--duration) ease-in var(--delay) forwards;
+    }
+
+    @keyframes twinkle { from { opacity: .4; transform: scale(.8) rotate(-8deg); } to { opacity: 1; transform: scale(1.2) rotate(10deg); } }
+    @keyframes arrive { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes confetti-fall { to { opacity: 0; transform: translate3d(var(--drift), 105vh, 0) rotate(var(--spin)); } }
+    @keyframes ghostMove { from { transform: translate(-350%, -50%); } to { transform: translate(350%, -50%); } }
+    @keyframes nope-dance { 0%, 100% { transform: translateX(0) rotate(0); } 25% { transform: translateX(-9px) rotate(-7deg); } 75% { transform: translateX(9px) rotate(7deg); } }
+
+    @media (max-width: 520px) {
+      .page { padding: 18px 14px; }
+      .gift { padding: 42px 20px; border-radius: 25px; }
+      .eyebrow { margin-bottom: 22px; font-size: 9px; }
+      .time-unit { min-width: 47px; }
+      .time-number { font-size: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="sparkle-field" aria-hidden="true">
+      <span class="sparkle">✦</span>
+      <span class="sparkle">✧</span>
+      <span class="sparkle">✦</span>
+      <span class="sparkle">✧</span>
+      <span class="sparkle">✦</span>
+      <span class="sparkle">✧</span>
+    </div>
+
+    <section class="gift" aria-labelledby="greeting">
+      <p class="eyebrow">A little New Year surprise</p>
+      <h1 id="greeting">For my favorite<br><span class="name-scene" tabindex="0" aria-label="RANI">
+        <span class="name name-default">RANI</span>
+        <span class="name name-hover" aria-hidden="true">RAAI</span>
+        <span class="ghost" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+      </span></h1>
+      <p class="intro">One more year, a million more memories, and still my favorite person to do life with.</p>
+
+      <div class="year-wrap" aria-label="2027">
+        <p class="year">2027</p>
+        <span class="year-heart" aria-hidden="true">♥</span>
+      </div>
+
+      <p class="countdown-label" id="countdown-label">Our next chapter begins in</p>
+      <div class="countdown" id="countdown" role="timer" aria-live="off">
+        <div class="time-unit"><span class="time-number" id="days">00</span><span class="time-caption">days</span></div>
+        <span class="time-divider" aria-hidden="true">:</span>
+        <div class="time-unit"><span class="time-number" id="hours">00</span><span class="time-caption">hours</span></div>
+        <span class="time-divider" aria-hidden="true">:</span>
+        <div class="time-unit"><span class="time-number" id="minutes">00</span><span class="time-caption">minutes</span></div>
+        <span class="time-divider" aria-hidden="true">:</span>
+        <div class="time-unit"><span class="time-number" id="seconds">00</span><span class="time-caption">seconds</span></div>
+      </div>
+
+      <div class="answer-area">
+        <p class="answer-question" lang="bn">তুমি কি আমাকে ভালোবাসো?</p>
+        <p class="answer-hint" id="answer-hint" lang="bn" aria-live="polite">একটা ছোট্ট উত্তর দাও তো… 💌</p>
+        <div class="answer-buttons">
+          <button class="choice-button no-button" id="no-button" type="button" lang="bn">না 🙈</button>
+          <button class="choice-button yes-button" id="yes-button" type="button" lang="bn" aria-haspopup="dialog" aria-controls="letter-backdrop" hidden>হ্যাঁ, ভালোবাসি! ♥</button>
+        </div>
+      </div>
+      <p class="signoff">Made with all my <span>♥</span>, just for you</p>
+    </section>
+  </main>
+
+  <div class="letter-backdrop" id="letter-backdrop">
+    <section class="letter" id="letter" role="dialog" aria-modal="true" aria-labelledby="letter-title" aria-describedby="letter-message">
+      <button class="close-letter" id="close-letter" type="button" aria-label="Close letter">×</button>
+      <p class="letter-kicker" lang="bn">শুধু তোমার জন্য</p>
+      <h2 id="letter-title" lang="bn">শুভ নববর্ষ ২০২৭, <span class="name">আমার ভালোবাসা</span>! ♡</h2>
+      <div id="letter-message" lang="bn">
+        <p>তুমি আমার জীবনের প্রতিটি সাধারণ মুহূর্তকে অসাধারণ করে তোলো। তোমার হাসি, তোমার পাশে থাকা—এসবই আমার কাছে পৃথিবীর সবচেয়ে সুন্দর উপহার।</p>
+        <p>নতুন বছর আমাদের জীবনে নিয়ে আসুক আরও অনেক আনন্দ, ছোট ছোট দুষ্টুমি, মিষ্টি স্মৃতি আর একসঙ্গে কাটানো অসংখ্য মুহূর্ত। ২০২৭-এর প্রতিটি দিন তোমার হাত ধরে কাটাতে চাই।</p>
+        <p class="bengali-quote">“তুমি পাশে থাকলে, প্রতিটি বছরই আমার কাছে নতুন করে ভালোবাসার বছর। তোমার হাত ধরে জীবনের প্রতিটি নতুন সকাল শুরু করতে চাই। শুভ নববর্ষ, আমার প্রিয় মানুষ!” ✨</p>
+      </div>
+      <p class="love" lang="bn">ইতি, তোমারই — সবসময় ♥</p>
+    </section>
+  </div>
+
+  <script>
+    const countdownLabel = document.getElementById("countdown-label");
+    const countdown = document.getElementById("countdown");
+    const countdownTarget = new Date(2027, 0, 1, 0, 0, 0);
+    const units = {
+      days: 86400,
+      hours: 3600,
+      minutes: 60,
+      seconds: 1
+    };
+
+    function updateCountdown() {
+      const remaining = Math.max(0, Math.floor((countdownTarget.getTime() - Date.now()) / 1000));
+      let remainder = remaining;
+
+      Object.entries(units).forEach(([unit, secondsPerUnit]) => {
+        const value = Math.floor(remainder / secondsPerUnit);
+        remainder %= secondsPerUnit;
+        document.getElementById(unit).textContent = String(value).padStart(2, "0");
+      });
+
+      if (remaining === 0) {
+        countdownLabel.textContent = "A new chapter with you starts now";
+        countdown.hidden = true;
+      }
+    }
+
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+
+    const backdrop = document.getElementById("letter-backdrop");
+    const yesButton = document.getElementById("yes-button");
+    const closeButton = document.getElementById("close-letter");
+    const noButton = document.getElementById("no-button");
+    const answerHint = document.getElementById("answer-hint");
+    let previousFocus;
+    let yesRevealed = false;
+
+    function openLetter() {
+      previousFocus = document.activeElement;
+      backdrop.classList.add("is-open");
+      closeButton.focus();
+      celebrate();
+    }
+
+    function closeLetter() {
+      backdrop.classList.remove("is-open");
+      if (previousFocus instanceof HTMLElement) previousFocus.focus();
+    }
+
+    function celebrate() {
+      const colors = ["#ff9cbc", "#f6d89c", "#c8a5ee", "#fff3df", "#ff6d9b"];
+      for (let index = 0; index < 65; index += 1) {
+        const piece = document.createElement("span");
+        piece.className = "confetti";
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.backgroundColor = colors[index % colors.length];
+        piece.style.setProperty("--drift", `${Math.random() * 180 - 90}px`);
+        piece.style.setProperty("--spin", `${Math.random() * 540 - 270}deg`);
+        piece.style.setProperty("--duration", `${2.3 + Math.random() * 2}s`);
+        piece.style.setProperty("--delay", `${Math.random() * .7}s`);
+        document.body.append(piece);
+        piece.addEventListener("animationend", () => piece.remove(), { once: true });
+      }
+    }
+
+    function revealYes() {
+      if (yesRevealed) return;
+      yesRevealed = true;
+      noButton.classList.add("is-dancing");
+      noButton.textContent = "না? 🙈";
+      answerHint.textContent = "উফ! না-টা পালিয়ে গেল—এবার সত্যি করে বলো! 💕";
+      window.setTimeout(() => {
+        noButton.hidden = true;
+        yesButton.hidden = false;
+        yesButton.focus();
+      }, 850);
+    }
+
+    noButton.addEventListener("pointerdown", revealYes);
+    noButton.addEventListener("focus", revealYes);
+    noButton.addEventListener("click", revealYes);
+    yesButton.addEventListener("click", openLetter);
+    closeButton.addEventListener("click", closeLetter);
+    backdrop.addEventListener("click", (event) => {
+      if (event.target === backdrop) closeLetter();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && backdrop.classList.contains("is-open")) closeLetter();
+    });
+  </script>
+</body>
+</html>
